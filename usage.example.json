@@ -1,0 +1,39 @@
+{
+  "_说明": "示例数据，仅用于演示，不是任何人的真实用量。复制为 usage.json 后改成自己的数。sections 的顺序就是从上到下的显示顺序。used_pct 是「已用」百分比（0–100）；不知道就填 null，显示「待截图」和虚线空条。有 sub_meters 的分区横排显示多条小进度，每条可以有 name、used_pct、detail（可选的补充文字）、reset、flex（相对宽度）。分区写了 codexbar_provider: \"codex\" 时，小进度里带 codexbar_window（session = 5 小时，weekly = 1 周）的条目会被 CodexBar 的实时数据覆盖；CodexBar 读不到就继续用这里写的数。时间按北京时间填写。",
+  "_example": true,
+  "title": "AI 用量",
+  "sections": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "plan": "Pro",
+      "codexbar_provider": null,
+      "updated": "1/5 09:00 北京",
+      "warning": "",
+      "sub_meters": [
+        { "name": "本周", "used_pct": 42, "reset": "周四 13:00 重置", "flex": 1 },
+        { "name": "当前会话", "used_pct": 15, "reset": "11:30 重置", "flex": 1 },
+        { "name": "Duet 额度", "used_pct": 20, "detail": "剩 $80 / $100", "reset": "周四 13:00 重置", "flex": 1.7 }
+      ]
+    },
+    {
+      "id": "grokbot",
+      "name": "Grok Bot",
+      "codexbar_provider": null,
+      "period": "本周",
+      "used_pct": 35,
+      "reset": "1/8 14:00 北京",
+      "updated": "1/5 09:00 北京"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "codexbar_provider": "codex",
+      "updated": "1/5 09:00 北京",
+      "sub_meters": [
+        { "name": "5 小时", "codexbar_window": "session", "used_pct": 12, "reset": "13:00 重置" },
+        { "name": "1 周", "codexbar_window": "weekly", "used_pct": 8, "reset": "1月8日重置" }
+      ]
+    }
+  ]
+}
